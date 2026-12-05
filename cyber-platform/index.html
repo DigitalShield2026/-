@@ -1,0 +1,222 @@
+<button type="button" id="auth-open-btn" class="auth-trigger-btn">تسجيل دخول / حساب جديد</button>
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>درعك الرقمي</title>
+  <meta name="description" content="منصة توعوية تفاعلية لاكتشاف المخاطر الرقمية وتعلّم حماية نفسك على الإنترنت">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* يطبّق اللغة والوضع المحفوظين قبل ظهور الصفحة (بدون وميض) */
+    try {
+      var l = localStorage.getItem("dir3-lang"), t = localStorage.getItem("dir3-theme");
+      if (l === "en") { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#detector">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="var(--accent)"/>
+          <path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="brand">درعك الرقمي</span>
+      </a>
+      <div class="header-actions">
+        <a href="#progress" class="score-chip" id="score-chip" aria-live="polite"></a>
+        <button type="button" class="icon-btn" id="lang-btn" data-i18n="lang_btn">English</button>
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="تبديل الوضع الليلي">🌙</button>
+      </div>
+    </div>
+    <nav class="wrap tabs" aria-label="Sections">
+      <a href="#detector" data-tab="detector" data-i18n="nav_detector">كاشف الرسائل</a>
+      <a href="#links" data-tab="links" data-i18n="nav_links">فاحص الروابط</a>
+      <a href="#password" data-tab="password" data-i18n="nav_password">كلمة المرور</a>
+      <a href="#scenarios" data-tab="scenarios" data-i18n="nav_scenarios">اختر مسارك</a>
+      <a href="#quiz" data-tab="quiz" data-i18n="nav_quiz">اختبار الوعي</a>
+      <a href="#tips" data-tab="tips" data-i18n="nav_tips">مركز الحماية</a>
+      <a href="#progress" data-tab="progress" data-i18n="nav_progress">إنجازاتي</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 1) كاشف الرسائل -->
+    <section id="detector" class="panel">
+      <div class="panel-head">
+        <h1 data-i18n="det_title"></h1>
+        <p data-i18n="det_desc"></p>
+      </div>
+      <div id="detector-body"></div>
+    </section>
+
+    <!-- 2) فاحص الروابط -->
+    <section id="links" class="panel" hidden>
+      <div class="panel-head">
+        <h1 data-i18n="links_title"></h1>
+        <p data-i18n="links_desc"></p>
+      </div>
+      <div class="card">
+        <label for="link-input" class="label" data-i18n="links_label"></label>
+        <form class="pw-field" id="link-form">
+          <input type="text" id="link-input" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-ph="links_ph">
+          <button type="submit" class="btn" data-i18n="links_btn"></button>
+        </form>
+        <div class="examples">
+          <span class="muted" data-i18n="links_try"></span>
+          <div id="link-examples" class="chips"></div>
+        </div>
+        <div id="link-result"></div>
+      </div>
+    </section>
+
+    <!-- 3) كلمة المرور -->
+    <section id="password" class="panel" hidden>
+      <div class="panel-head">
+        <h1 data-i18n="pw_title"></h1>
+        <p data-i18n="pw_desc"></p>
+      </div>
+      <div class="card">
+        <label for="pw" class="label" data-i18n="pw_label"></label>
+        <div class="pw-field">
+          <input type="password" id="pw" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-ph="pw_ph">
+          <button type="button" id="pw-toggle" class="ghost" data-i18n="pw_show"></button>
+        </div>
+        <div class="meter" aria-hidden="true"><div id="meter-bar"></div></div>
+        <div class="pw-summary">
+          <span id="pw-level" class="pill"></span>
+          <span id="pw-time" class="muted"></span>
+        </div>
+        <ul id="pw-checks" class="checks"></ul>
+        <p class="privacy-note" data-i18n="pw_note"></p>
+      </div>
+    </section>
+
+    <!-- 4) السيناريوهات -->
+    <section id="scenarios" class="panel" hidden>
+      <div class="panel-head">
+        <h1 data-i18n="sc_title"></h1>
+        <p data-i18n="sc_desc"></p>
+      </div>
+      <div id="scenarios-body"></div>
+    </section>
+
+    <!-- 5) الاختبار -->
+    <section id="quiz" class="panel" hidden>
+      <div class="panel-head">
+        <h1 data-i18n="quiz_title"></h1>
+        <p data-i18n="quiz_desc"></p>
+      </div>
+      <div id="quiz-body"></div>
+    </section>
+
+    <!-- 6) مركز الحماية -->
+    <section id="tips" class="panel" hidden>
+      <div class="panel-head">
+        <h1 data-i18n="tips_title"></h1>
+        <p data-i18n="tips_desc"></p>
+      </div>
+      <div id="tips-body" class="tips-grid"></div>
+    </section>
+
+    <!-- 7) الإنجازات -->
+    <section id="progress" class="panel" hidden>
+      <div class="panel-head">
+        <h1 data-i18n="pr_title"></h1>
+        <p data-i18n="pr_desc"></p>
+      </div>
+      <div id="progress-body"></div>
+    </section>
+
+  </main>
+
+  <footer class="wrap site-footer">
+    <p data-i18n="footer"></p>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+<div id="auth-modal" class="auth-backdrop" aria-hidden="true">
+    <div class="auth-panel" role="dialog" aria-modal="true">
+        <button type="button" id="auth-close-btn" class="auth-close-x" aria-label="إغلاق">×</button>
+
+        <div class="auth-switch">
+            <button type="button" id="switch-login" class="auth-switch-btn active">تسجيل دخول</button>
+            <button type="button" id="switch-signup" class="auth-switch-btn">حساب جديد</button>
+        </div>
+
+        <form id="login-form-box" class="auth-form">
+            <h3>تسجيل الدخول</h3>
+            <p class="auth-desc">أدخل بياناتك للوصول إلى حسابك</p>
+
+            <label for="login-identifier">اسم المستخدم أو البريد الإلكتروني</label>
+            <input type="text" id="login-identifier" required>
+
+            <label for="login-password">كلمة المرور</label>
+            <input type="password" id="login-password" required>
+
+            <button type="submit" class="auth-submit">دخول</button>
+            <div id="login-feedback" class="auth-feedback error"></div>
+        </form>
+
+        <form id="signup-form-box" class="auth-form" style="display: none;">
+            <h3>حساب جديد</h3>
+            <p class="auth-desc">أنشئ حسابك الجديد للمتابعة</p>
+
+            <label for="signup-name">الاسم الكامل</label>
+            <input type="text" id="signup-name" required>
+
+            <label for="signup-email">البريد الإلكتروني</label>
+            <input type="email" id="signup-email" required>
+
+            <label for="signup-password">كلمة المرور</label>
+            <input type="password" id="signup-password" minlength="6" required>
+
+            <button type="submit" class="auth-submit">إنشاء الحساب</button>
+            <div id="signup-feedback" class="auth-feedback"></div>
+        </form>
+    </div>
+</div>
+<section id="account-section" class="auth-account-section" style="display: none;">
+  <div class="auth-account-card">
+    <div class="auth-account-header">
+      <div>
+        <h2 id="acc-display-name">حسابي</h2>
+        <p id="acc-display-email" class="auth-account-sub"></p>
+      </div>
+      <button type="button" id="acc-logout-btn" class="auth-logout-btn">تسجيل خروج</button>
+    </div>
+
+    <div class="auth-account-stats">
+      <div class="auth-stat-box">
+        <span>المستوى الحالي</span>
+        <strong id="acc-level-text">🌱 0 مبتدئ</strong>
+      </div>
+      <div class="auth-stat-box">
+        <span>حالة الجلسة</span>
+        <strong>نشط في المتصفح</strong>
+      </div>
+    </div>
+
+    <div class="auth-achievements-box">
+      <h3>إنجازاتي</h3>
+      <ul id="acc-achievements-list" class="auth-achievements-list">
+        <li>بدء الرحلة في منصة درعك الرقمي</li>
+        <li>تجربة أدوات الفحص والتوعية الأمنية</li>
+      </ul>
+    </div>
+  </div>
+</section>
